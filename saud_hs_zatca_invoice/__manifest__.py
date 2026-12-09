@@ -1,6 +1,6 @@
 {
     'name': 'Saud HS ZATCA Invoice',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.2.0',
     'category': 'Accounting/Localizations',
     'summary': 'Bilingual ZATCA invoice PDF on the standard Bubble layout',
     'description': """
@@ -16,8 +16,14 @@ Phase 1 ZATCA QR code from Saudi localization.
     'depends': ['l10n_sa'],
     'data': [
         'views/report_invoice.xml',
+        'views/account_move_views.xml',
     ],
     'post_init_hook': 'post_init_hook',
+    'assets': {
+        'web.assets_backend': [
+            'saud_hs_zatca_invoice/static/src/components/tax_totals.xml',
+        ],
+    },
     'installable': True,
     'application': False,
 }

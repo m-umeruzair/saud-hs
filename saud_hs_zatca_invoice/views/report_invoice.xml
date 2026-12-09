@@ -105,4 +105,24 @@
             </div>
         </xpath>
     </template>
+
+    <template id="saud_hs_document_tax_totals" inherit_id="l10n_sa.l10n_sa_document_tax_totals">
+        <xpath expr="//tr[hasclass('o_total')]" position="before">
+            <tr t-if="o.saud_hs_deduction" name="saud_hs_deduction">
+                <td>
+                    <span t-translation="off">Deduction</span>
+                    <span t-translation="off" dir="rtl"> / الاستقطاع</span>
+                    <div t-if="o.saud_hs_deduction_note" class="small" t-out="o.saud_hs_deduction_note"/>
+                </td>
+                <td class="text-end text-nowrap">
+                    <span t-out="-o.saud_hs_deduction" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                </td>
+            </tr>
+        </xpath>
+        <xpath expr="//tr[hasclass('o_total')]/td[contains(@class, 'text-end')]/strong" position="replace">
+            <strong class="text-nowrap"
+                    t-out="o.saud_hs_deduction and o.saud_hs_net_payable or tax_totals['total_amount_currency']"
+                    t-options='{"widget": "monetary", "display_currency": currency}'>31.05</strong>
+        </xpath>
+    </template>
 </odoo>

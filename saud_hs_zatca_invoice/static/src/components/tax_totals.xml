@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-inherit="account.TaxTotalsField" t-inherit-mode="extension">
+        <xpath expr="//span[@name='amount_total']/ancestor::tr[1]" position="before">
+            <tr t-if="totals.saud_hs_deduction">
+                <td class="o_td_label">
+                    <label class="o_form_label o_tax_total_label">Deduction</label>
+                </td>
+                <td class="o_list_monetary">
+                    <span dir="ltr" t-out="formatMonetary(-totals.saud_hs_deduction)"/>
+                </td>
+            </tr>
+        </xpath>
+        <xpath expr="//span[@name='amount_total']" position="attributes">
+            <attribute name="t-out">formatMonetary(totals.saud_hs_gross_total !== undefined ? totals.saud_hs_gross_total : totals.total_amount_currency)</attribute>
+        </xpath>
+    </t>
+</templates>
