@@ -5,32 +5,6 @@
         <xpath expr="//img[hasclass('o_company_logo')]" position="attributes">
             <attribute name="class" add="saud_hs_logo" separator=" "/>
         </xpath>
-        <!-- Customer sits beside the company so the two addresses share one band. -->
-        <xpath expr="//div[contains(@t-attf-class, 'header')]//td[hasclass('text-end')]" position="before">
-            <td t-if="o and o._name == 'account.move' and o.is_sale_document() and o.partner_id"
-                class="p-0 align-top saud_hs_partner_address">
-                <address class="mb-0" t-field="o.partner_id"
-                         t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
-                <div t-if="o.partner_id.vat">
-                    <span t-translation="off" dir="rtl">الرقم الضريبي للمشتري</span>
-                    <span t-translation="off"> / VAT: </span>
-                    <span t-field="o.partner_id.vat"/>
-                </div>
-                <div t-if="o.partner_id.company_registry">
-                    <span t-translation="off" dir="rtl">السجل التجاري</span>
-                    <span t-translation="off"> / Commercial Registration Number: </span>
-                    <span t-field="o.partner_id.company_registry"/>
-                </div>
-                <div t-if="o.partner_shipping_id and o.partner_shipping_id != o.partner_id" class="mt-1">
-                    <span t-translation="off">Shipping Address</span>
-                    <div t-field="o.partner_shipping_id"
-                         t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
-                </div>
-            </td>
-        </xpath>
-        <xpath expr="//t[@t-call='web.address_layout']" position="before">
-            <t t-if="o and o._name == 'account.move' and o.is_sale_document()" t-set="address" t-value="False"/>
-        </xpath>
         <xpath expr="//div[@name='company_address']//t[@t-esc=&quot;company.country_id.vat_label or 'Tax ID'&quot;]" position="before">
             <t t-if="company.country_code == 'SA'">
                 <span t-translation="off" dir="rtl">الرقم الضريبي</span>
@@ -50,10 +24,6 @@
         <!-- ZATCA requires every visible label in Arabic. English stays as the second language. -->
         <xpath expr="//t[@t-set='display_in_lang_sec']" position="attributes">
             <attribute name="t-value">True</attribute>
-        </xpath>
-
-        <xpath expr="//div[@name='address_not_same_as_shipping']/.." position="attributes">
-            <attribute name="class" add="d-none" separator=" "/>
         </xpath>
 
         <xpath expr="//div[@id='informations']" position="after">
