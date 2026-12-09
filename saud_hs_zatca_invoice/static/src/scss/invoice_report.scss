@@ -1,0 +1,87 @@
+// Bubble layout shrinks the logo to 3rem. Keep the same header, a little larger.
+.header .o_shape_bubble_1 ~ table img.o_company_logo.saud_hs_logo {
+    max-height: 4.6rem !important;
+    max-width: 12rem !important;
+    margin-bottom: 6px !important;
+}
+
+.header .o_shape_bubble_1 ~ table div[name="company_address"] {
+    width: 58%;
+}
+
+.header .o_shape_bubble_1 ~ table ul[name="company_address_list"] {
+    line-height: 1.35;
+    margin-bottom: 0;
+}
+
+.o_report_layout_bubble table[name="invoice_line_table"] {
+    thead th {
+        font-size: 8.5px;
+        line-height: 1.15;
+        vertical-align: middle;
+        padding: 5px 4px;
+    }
+
+    tbody td {
+        vertical-align: middle;
+        padding-top: 7px;
+        padding-bottom: 7px;
+    }
+}
+
+.saud_hs_totals {
+    margin-top: 10px;
+
+    .o_total_table {
+        margin-bottom: 0;
+
+        td {
+            vertical-align: middle;
+            line-height: 1.25;
+            padding-top: 5px;
+            padding-bottom: 5px;
+        }
+
+        td:first-child {
+            padding-inline-end: 14px;
+        }
+
+        td:last-child {
+            width: 1%;
+            white-space: nowrap;
+        }
+
+        .text-nowrap {
+            white-space: normal !important;
+        }
+
+        td:first-child [dir="rtl"] {
+            display: block;
+            direction: rtl;
+            unicode-bidi: isolate;
+            text-align: left;
+        }
+    }
+}
+
+.saud_hs_en,
+.saud_hs_ar {
+    display: block;
+    unicode-bidi: isolate;
+}
+
+.saud_hs_ar {
+    direction: rtl;
+    text-align: left;
+}
+
+p[name="saud_hs_vat_included"] {
+    margin-top: 4px;
+    line-height: 1.25;
+    font-size: 12px;
+
+    [dir="rtl"] {
+        display: block;
+        unicode-bidi: isolate;
+    }
+}
