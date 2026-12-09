@@ -27,20 +27,13 @@
         </xpath>
 
         <xpath expr="//div[@id='informations']" position="after">
-            <div class="row mb-2" name="saud_hs_zatca_meta" t-if="o.company_id.country_code == 'SA' and o.is_sale_document() and (o.company_id.company_registry or o.l10n_sa_confirmation_datetime or o._saud_hs_original_move() or (not o.partner_id.vat and o.partner_id.company_registry))">
+            <div class="row mb-2" name="saud_hs_zatca_meta" t-if="o.company_id.country_code == 'SA' and o.is_sale_document() and (o.company_id.company_registry or o._saud_hs_original_move() or (not o.partner_id.vat and o.partner_id.company_registry))">
                 <div class="col" t-if="o.company_id.company_registry">
                     <strong>
                         <span t-translation="off">Commercial Registration</span><br/>
                         <span t-translation="off" dir="rtl">السجل التجاري</span>
                     </strong>
                     <div t-field="o.company_id.company_registry"/>
-                </div>
-                <div class="col" t-if="o.l10n_sa_confirmation_datetime">
-                    <strong>
-                        <span t-translation="off">Issue Time</span><br/>
-                        <span t-translation="off" dir="rtl">وقت الإصدار</span>
-                    </strong>
-                    <div t-out="o._saud_hs_issue_time_riyadh()"/>
                 </div>
                 <div class="col" t-if="o._saud_hs_original_move()">
                     <strong>

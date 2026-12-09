@@ -1,6 +1,5 @@
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
-from odoo.tools import format_datetime
 
 
 class AccountMove(models.Model):
@@ -63,17 +62,6 @@ class AccountMove(models.Model):
                 raise ValidationError('The deduction cannot be negative.')
             if move.is_invoice(include_receipts=True) and move.currency_id and move.currency_id.compare_amounts(move.saud_hs_deduction, move.amount_total) > 0:
                 raise ValidationError('The deduction cannot be greater than the invoice total.')
-
-    def _saud_hs_issue_time_riyadh(self):
-        self.ensure_one()
-        if not self.l10n_sa_confirmation_datetime:
-            return ''
-        return format_datetime(
-            self.env,
-            self.l10n_sa_confirmation_datetime,
-            tz='Asia/Riyadh',
-            dt_format='HH:mm:ss',
-        )
 
     def _saud_hs_original_move(self):
         self.ensure_one()
