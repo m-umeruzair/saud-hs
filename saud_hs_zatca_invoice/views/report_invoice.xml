@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Bubble layout stays. Arabic is added beside the English VAT label and the CR number. -->
+    <template id="saud_hs_external_layout_bubble" inherit_id="l10n_sa.l10n_sa_external_layout_bubble">
+        <xpath expr="//div[@name='company_address']//t[@t-esc=&quot;company.country_id.vat_label or 'Tax ID'&quot;]" position="before">
+            <t t-if="company.country_code == 'SA'">
+                <span t-translation="off" dir="rtl">الرقم الضريبي</span>
+                <span> / </span>
+            </t>
+        </xpath>
+        <xpath expr="//ul[@name='company_address_list']" position="inside">
+            <li t-if="company.country_code == 'SA' and company.company_registry">
+                <span t-translation="off" dir="rtl">السجل التجاري</span>
+                <span t-translation="off"> / CR: </span>
+                <span t-field="company.company_registry"/>
+            </li>
+        </xpath>
+    </template>
+
+    <template id="saud_hs_report_invoice_document" inherit_id="l10n_sa.l10n_sa_report_invoice_document">
+        <!-- ZATCA requires every visible label in Arabic. English stays as the second language. -->
+        <xpath expr="//t[@t-set='display_in_lang_sec']" position="attributes">
+            <attribute name="t-value">True</attribute>
+        </xpath>
+
+        <xpath expr="//div[@id='informations']" position="after">
+            <div class="row mb-3" name="saud_hs_zatca_meta" t-if="o.company_id.country_code == 'SA' and o.is_sale_document()">
+                <div class="col" t-if="o.company_id.vat">
+                    <strong>
+                        <span t-translation="off">Seller VAT</span><br/>
+                        <span t-translation="off" dir="rtl">الرقم الضريبي للبائع</span>
+                    </strong>
+                    <div t-field="o.company_id.vat"/>
+                </div>
+                <div class="col" t-if="o.company_id.company_registry">
+                    <strong>
+                        <span t-translation="off">Commercial Registration</span><br/>
+                        <span t-translation="off" dir="rtl">السجل التجاري</span>
+                    </strong>
+                    <div t-field="o.company_id.company_registry"/>
+                </div>
+                <div class="col" t-if="o.l10n_sa_confirmation_datetime">
+                    <strong>
+                        <span t-translation="off">Issue Time</span><br/>
+                        <span t-translation="off" dir="rtl">وقت الإصدار</span>
+                    </strong>
+                    <div t-out="o._saud_hs_issue_time_riyadh()"/>
+                </div>
+                <div class="col" t-if="o._saud_hs_original_move()">
+                    <strong>
+                        <span t-translation="off">Original Invoice</span><br/>
+                        <span t-translation="off" dir="rtl">الفاتورة الأصلية</span>
+                    </strong>
+                    <div t-out="o._saud_hs_original_move().name"/>
+                </div>
+                <div class="col" t-if="not o.partner_id.vat and o.partner_id.company_registry">
+                    <strong>
+                        <span t-translation="off">Buyer ID</span><br/>
+                        <span t-translation="off" dir="rtl">معرف المشتري</span>
+                    </strong>
+                    <div t-out="o.partner_id.company_registry"/>
+                </div>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[@id='partner_vat_address_not_same_as_shipping']/t[1]" position="before">
+            <span t-if="o.company_id.country_code == 'SA' and lang != 'ar_001'" t-translation="off" dir="rtl">الرقم الضريبي للمشتري<br/></span>
+            <span t-if="o.company_id.country_code == 'SA' and lang == 'ar_001'" t-translation="off">Buyer VAT<br/></span>
+        </xpath>
+        <xpath expr="//div[@id='partner_vat_address_same_as_shipping']/t[1]" position="before">
+            <span t-if="o.company_id.country_code == 'SA' and lang != 'ar_001'" t-translation="off" dir="rtl">الرقم الضريبي للمشتري<br/></span>
+            <span t-if="o.company_id.country_code == 'SA' and lang == 'ar_001'" t-translation="off">Buyer VAT<br/></span>
+        </xpath>
+        <xpath expr="//div[@id='partner_vat_no_shipping']/t[1]" position="before">
+            <span t-if="o.company_id.country_code == 'SA' and lang != 'ar_001'" t-translation="off" dir="rtl">الرقم الضريبي للمشتري<br/></span>
+            <span t-if="o.company_id.country_code == 'SA' and lang == 'ar_001'" t-translation="off">Buyer VAT<br/></span>
+        </xpath>
+
+        <xpath expr="//td[@name='td_discount']" position="inside">
+            <div t-if="not hide_prices and line.discount" class="small text-nowrap">
+                <span t-translation="off" dir="rtl">مبلغ الخصم</span><br/>
+                <span t-translation="off">Discount Amount</span><br/>
+                <span t-out="line._saud_hs_discount_amount()" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[@id='l10n_sa_qr_code']" position="inside">
+            <div class="col-6 small" t-if="o._l10n_sa_is_legal() and o.l10n_sa_qr_code_str">
+                <div t-translation="off">ZATCA QR code</div>
+                <div t-translation="off" dir="rtl">رمز الاستجابة السريعة لهيئة الزكاة والضريبة والجمارك</div>
+            </div>
+        </xpath>
+
+        <xpath expr="//div[@id='total']" position="after">
+            <p class="text-end mb-1" name="saud_hs_vat_included" t-if="o.company_id.country_code == 'SA' and o.is_sale_document()">
+                <span t-translation="off">Amount includes VAT</span><br/>
+                <span t-translation="off" dir="rtl">المبلغ شامل ضريبة القيمة المضافة</span>
+            </p>
+            <div t-if="o._saud_hs_special_tax_labels()" name="saud_hs_tax_treatment" class="text-end small mb-2">
+                <strong>
+                    <span t-translation="off">Tax treatment applied to the supply</span>
+                    <span t-translation="off" dir="rtl"> / المعاملة الضريبية المطبقة على التوريد</span>
+                </strong>
+                <div t-out="', '.join(o._saud_hs_special_tax_labels())"/>
+            </div>
+        </xpath>
+    </template>
+</odoo>
