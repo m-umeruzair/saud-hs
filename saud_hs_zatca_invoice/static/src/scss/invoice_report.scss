@@ -1,17 +1,56 @@
-// Bubble layout shrinks the logo to 3rem. Keep the same header, a little larger.
+// Company and customer share the header band. Lines stay, the gaps go.
+.header.pt-5 {
+    padding-top: 1mm !important;
+}
+
+.header .o_shape_bubble_1 ~ table {
+    width: 100%;
+}
+
+.header .o_shape_bubble_1 ~ table td {
+    vertical-align: top;
+}
+
+.header .saud_hs_partner_address {
+    width: 48%;
+    padding-right: 16px !important;
+    font-size: 12px;
+    line-height: 1.2;
+}
+
 .header .o_shape_bubble_1 ~ table img.o_company_logo.saud_hs_logo {
+    float: right;
     max-height: 4.6rem !important;
-    max-width: 12rem !important;
-    margin-bottom: 6px !important;
+    max-width: 4.8rem !important;
+    margin: 0 0 2px 8px !important;
 }
 
 .header .o_shape_bubble_1 ~ table div[name="company_address"] {
-    width: 58%;
+    width: auto;
+    text-align: right;
 }
 
-.header .o_shape_bubble_1 ~ table ul[name="company_address_list"] {
-    line-height: 1.35;
-    margin-bottom: 0;
+.header .saud_hs_partner_address,
+.header .saud_hs_partner_address address,
+.header .saud_hs_partner_address p,
+.header .saud_hs_partner_address div,
+.header div[name="company_address"],
+.header div[name="company_address"] p,
+.header div[name="company_address"] div,
+.header div[name="company_address"] li,
+.header ul[name="company_address_list"] {
+    margin: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    line-height: 1.2;
+    font-size: 12px;
+}
+
+.o_report_layout_bubble h2 {
+    font-size: 1.35rem;
+    line-height: 1.2;
+    margin-top: 2px !important;
+    margin-bottom: 6px !important;
 }
 
 .o_report_layout_bubble table[name="invoice_line_table"] {
